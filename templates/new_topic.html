@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Новая тема — BEAR RUSSIA{% endblock %}
+{% block heading %}Создать тему{% endblock %}
+{% block subheading %}Раздел: {{ forum.name }}{% endblock %}
+{% block content %}
+<div class="form-panel"><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label>Заголовок темы<input name="title" maxlength="140" required placeholder="Введите название темы"></label><label>Сообщение<textarea name="body" rows="9" maxlength="12000" required placeholder="Опишите ваше обращение или начните обсуждение..."></textarea></label><div class="form-hint">После создания тема получит префикс «На рассмотрении». Администрация сможет изменить его.</div><div class="form-actions"><a class="secondary-button" href="{{ url_for('category',forum_id=forum.id) }}">Отмена</a><button class="primary-button" type="submit">Опубликовать тему</button></div></form></div>
+{% endblock %}

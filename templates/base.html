@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f07820">
+  <title>{% block title %}BEAR RUSSIA{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">B</span><span>BEAR <b>RUSSIA</b><small>COMMUNITY FORUM</small></span></a>
+  <nav class="main-nav">
+    <a href="{{ url_for('index') }}">Форум</a><a href="{{ url_for('staff') }}">Администрация</a><a href="{{ url_for('hierarchy') }}">Иерархия</a>
+  </nav>
+  <div class="account-nav">
+    {% if current_user %}
+      <a class="user-chip" href="{{ url_for('profile', username=current_user.username) }}">{{ current_user.username }} <em>{{ current_user.rank_name }}</em></a>
+      <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="nav-button" type="submit">Выйти</button></form>
+    {% else %}<a class="nav-button" href="{{ url_for('login') }}">Войти</a><a class="nav-button outline" href="{{ url_for('register') }}">Регистрация</a>{% endif %}
+  </div>
+</header>
+<main class="page-wrap">
+  <div class="hero-strip"><div><div class="eyebrow">ОФИЦИАЛЬНОЕ СООБЩЕСТВО</div><h1>{% block heading %}BEAR RUSSIA{% endblock %}</h1><p>{% block subheading %}Форум игрового проекта{% endblock %}</p></div><div class="hero-orb">BR</div></div>
+  {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-stack">{% for kind,message in messages %}<div class="flash {{ kind }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer"><div><strong>BEAR RUSSIA</strong><span>Community forum</span></div><div class="footer-links"><a href="{{ url_for('index') }}">Главная</a><a href="{{ url_for('hierarchy') }}">Иерархия должностей</a><a href="{{ url_for('staff') }}">Список администрации</a></div><small>Форумная система · Оранжевая тема</small></footer>
+</body></html>

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}BEAR RUSSIA — Форум{% endblock %}
+{% block heading %}Форум{% endblock %}
+{% block subheading %}Разделы проекта, новости и общение участников{% endblock %}
+{% block content %}
+<div class="toolbar"><form class="search-form" action="{{ url_for('search') }}"><input name="q" placeholder="Поиск по темам и сообщениям..."><button type="submit">Найти</button></form><div class="toolbar-note"><span class="live-dot"></span> Форум сообщества</div></div>
+<section class="section-block"><div class="section-title"><div><span class="eyebrow">КАТЕГОРИИ</span><h2>Разделы форума</h2></div><span class="section-count">{{ forums|length }} основных раздела</span></div>
+{% for forum in forums %}
+  <article class="forum-card main-forum"><a class="forum-icon" href="{{ url_for('category', forum_id=forum.id) }}"><span>BR</span></a><div class="forum-info"><a class="forum-name" href="{{ url_for('category', forum_id=forum.id) }}">{{ forum.name }}</a><p>{{ forum.description }}</p><div class="forum-meta"><span>{{ forum.topic_count }} тем</span><span>{{ forum.child_count }} подразделов</span></div></div><a class="arrow-link" href="{{ url_for('category', forum_id=forum.id) }}">Открыть <b>›</b></a></article>
+  {% set subs = namespace(items=[]) %}
+  {% for child in [] %}{% endfor %}
+  <div class="subforum-grid">
+    {% for child in get_children(forum.id) %}<a class="subforum-card" href="{{ url_for('category', forum_id=child.id) }}"><span class="subforum-dot"></span><span>{{ child.name }}</span><small>{{ child.topic_count }} тем</small></a>{% endfor %}
+  </div>
+{% endfor %}
+</section>
+<div class="quick-grid"><a class="quick-card" href="{{ url_for('hierarchy') }}"><span class="quick-icon">✦</span><div><b>Иерархия должностей</b><small>Все ранги администрации</small></div><strong>›</strong></a><a class="quick-card" href="{{ url_for('staff') }}"><span class="quick-icon">♙</span><div><b>Список администрации</b><small>Состав команды проекта</small></div><strong>›</strong></a></div>
+{% endblock %}

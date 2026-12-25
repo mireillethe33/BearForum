@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Поиск — BEAR RUSSIA{% endblock %}
+{% block heading %}Поиск по форуму{% endblock %}
+{% block subheading %}Темы и сообщения сообщества{% endblock %}
+{% block content %}<div class="toolbar"><form class="search-form wide" action="{{ url_for('search') }}"><input name="q" value="{{ q }}" placeholder="Введите запрос..."><button type="submit">Найти</button></form></div><section class="section-block"><div class="section-title"><h2>Результаты</h2><span class="section-count">{{ results|length }}</span></div>{% if results %}<div class="topic-list">{% for t in results %}<a class="topic-row" href="{{ url_for('topic',topic_id=t.id) }}"><span class="topic-marker">●</span><span class="row-main"><b>{{ t.title }}</b><small>{{ t.forum_name }} · {{ t.username or 'Система' }}</small></span><span class="prefix-badge">{{ t.prefix }}</span></a>{% endfor %}</div>{% elif q %}<div class="empty-state compact"><small>Ничего не найдено.</small></div>{% endif %}</section>{% endblock %}

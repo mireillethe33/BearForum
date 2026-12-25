@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Администрация — BEAR RUSSIA{% endblock %}
+{% block heading %}Администрация проекта{% endblock %}
+{% block subheading %}Действующий состав команды{% endblock %}
+{% block content %}
+<section class="section-block"><div class="section-title"><h2>Список администрации</h2><span class="section-count">{{ users|length }} участников</span></div>{% if users %}<div class="staff-list">{% for user in users %}<a class="staff-row" href="{{ url_for('profile',username=user.username) }}"><div class="avatar">{{ user.username[0]|upper }}</div><div class="row-main"><b>{{ user.username }}</b><small>{{ user.rank_name }}</small></div><span class="rank-level">Ранг {{ user.rank_level }}</span><strong>›</strong></a>{% endfor %}</div>{% else %}<div class="empty-state"><span>✦</span><b>Список пока пуст</b><small>Административные должности появятся после назначения рангов.</small></div>{% endif %}</section>
+{% endblock %}

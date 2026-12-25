@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}{{ forum.name }} — BEAR RUSSIA{% endblock %}
+{% block heading %}{{ forum.name }}{% endblock %}
+{% block subheading %}{{ forum.description }}{% endblock %}
+{% block content %}
+<div class="breadcrumbs"><a href="{{ url_for('index') }}">Форум</a>{% if parent %}<span>›</span><a href="{{ url_for('category',forum_id=parent.id) }}">{{ parent.name }}</a>{% endif %}<span>›</span><b>{{ forum.name }}</b></div>
+<div class="toolbar"><div class="toolbar-note">Темы и подразделы</div>{% if current_user %}<a class="primary-button" href="{{ url_for('new_topic',forum_id=forum.id) }}">＋ Создать тему</a>{% else %}<a class="primary-button" href="{{ url_for('login') }}">Войти, чтобы создать тему</a>{% endif %}</div>
+{% if children %}<section class="section-block"><div class="section-title"><h2>Подразделы</h2></div><div class="subforum-list">{% for child in children %}<a class="subforum-row" href="{{ url_for('category',forum_id=child.id) }}"><span class="folder-icon">▰</span><span class="row-main"><b>{{ child.name }}</b><small>{{ child.description }}</small></span><span class="row-count">{{ child.topic_count }} тем</span><strong>›</strong></a>{% endfor %}</div></section>{% endif %}
+<section class="section-block"><div class="section-title"><h2>Темы</h2><span class="section-count">{{ topics|length }} тем</span></div>
+{% if topics %}<div class="topic-list">{% for item in topics %}<a class="topic-row" href="{{ url_for('topic',topic_id=item.id) }}"><span class="topic-marker">●</span><span class="row-main"><b>{{ item.title }}</b><small>Автор: {{ item.username or 'Система' }} · {{ item.reply_count }} ответов</small></span><span class="prefix-badge {{ item.prefix|lower|replace(' ','-') }}">{{ item.prefix }}</span></a>{% endfor %}</div>{% else %}<div class="empty-state"><span>✦</span><b>В этом разделе пока нет тем</b><small>Создайте первую тему, чтобы начать обсуждение.</small></div>{% endif %}
+</section>
+{% endblock %}
