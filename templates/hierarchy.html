@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Иерархия должностей — BEAR RUSSIA{% endblock %}
+{% block heading %}Иерархия должностей{% endblock %}
+{% block subheading %}Должности администрации BEAR RUSSIA{% endblock %}
+{% block content %}<section class="rank-ladder">{% for level,name,color in ranks %}<div class="rank-card" style="--rank-color:{{ color }}"><span class="rank-num">{{ level }}</span><b>{{ name }}</b></div>{% endfor %}</section><p class="muted-note">Порядок основан на присланных скриншотах. Пустые карточки без читаемого названия не включены.</p>{% endblock %}

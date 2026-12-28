@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Управление рангом — BEAR RUSSIA{% endblock %}
+{% block heading %}Управление должностью{% endblock %}
+{% block subheading %}Назначение ранга участнику {{ target.username }}{% endblock %}
+{% block content %}
+<div class="form-panel"><div class="target-summary"><div class="avatar">{{ target.username[0]|upper }}</div><div><b>{{ target.username }}</b><small>Текущая должность: {{ target.rank_name }}</small></div></div><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label>Новая должность<select name="rank_level"><option value="0">Пользователь (снять ранг)</option>{% for level,name,color in eligible %}<option value="{{ level }}" {% if target.rank_level==level %}selected{% endif %}>{{ level }}. {{ name }}</option>{% endfor %}</select></label><label>Причина изменения<textarea name="note" rows="3" maxlength="300" placeholder="Причина назначения или снятия должности"></textarea></label><div class="form-hint">Можно выдать только ранг ниже вашего. Нельзя изменить собственную должность или должность равного/старшего ранга.</div><div class="form-actions"><a class="secondary-button" href="{{ url_for('profile',username=target.username) }}">Отмена</a><button class="primary-button" type="submit">Сохранить должность</button></div></form></div>
+{% if history %}<section class="section-block"><div class="section-title"><h2>История изменений</h2></div>{% for entry in history %}<div class="history-row"><b>{{ entry.old_rank }} → {{ entry.new_rank }}</b><small>{{ entry.actor_name or 'Удалённый аккаунт' }} · {{ entry.created_at[:10] }}</small>{% if entry.note %}<p>{{ entry.note }}</p>{% endif %}</div>{% endfor %}</section>{% endif %}
+{% endblock %}

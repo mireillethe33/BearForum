@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}BEAR RUSSIA — Форум{% endblock %}
+{% macro node(f) %}{% set s = node_stats(f.id) %}
+<div class="node"><span class="node-icon"><i></i></span><div class="node-body">
+  <a class="node-title" href="{{ url_for('category', forum_id=f.id) }}">{{ f.name }}</a>
+  <div class="node-stats">Темы: <b>{{ s.topics }}</b> Сообщения: <b>{{ s.messages }}</b></div>
+  {% if s.last %}<div class="node-last"><a href="{{ url_for('topic', topic_id=s.last.id) }}">{{ s.last.title }}</a><small>{{ s.last.updated_at[:10] }} · {{ s.last.username or 'Система' }}</small></div>{% else %}<div class="node-last">Нет</div>{% endif %}
+</div></div>{% endmacro %}
+{% block content %}
+<a class="primary-button new-posts" href="{{ url_for('search') }}">Поиск сообщений</a>
+{% for forum in forums %}
+<section class="block">{{ node(forum) }}</section>
+<section class="block"><h2 class="block-head">Информация</h2>
+{% for child in get_children(forum.id) %}
+  {% if child.name != 'Информация' %}{{ node(child) }}{% endif %}
+  {% if child.name in ['Информация', 'Новости и Информация'] %}{% for sub in get_children(child.id) %}{{ node(sub) }}{% endfor %}{% endif %}
+{% endfor %}
+</section>
+{% endfor %}
+{% endblock %}

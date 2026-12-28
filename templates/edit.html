@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block heading %}Редактирование{% endblock %}{% block content %}
+<div class="form-panel"><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">{% if not is_post %}<label>Заголовок<input name="title" required maxlength="140" value="{{ item.title }}"></label>{% endif %}<label>Текст<textarea name="body" rows="10" required maxlength="12000">{{ item.body }}</textarea></label><label>Причина<input name="reason" required maxlength="300"></label><button class="primary-button">Сохранить</button></form></div>{% endblock %}

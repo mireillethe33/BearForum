@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#140c0a">
+  <title>{% block title %}BEAR RUSSIA{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="{{ url_for('index') }}">BEAR <b>RUSSIA</b></a>
+  <div class="account-nav">
+    {% if current_user %}<a class="user-chip" href="{{ url_for('profile', username=current_user.username) }}">{{ current_user.username }}</a>
+      <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="nav-button" type="submit">Выйти</button></form>
+    {% else %}<a class="nav-button" href="{{ url_for('login') }}">Вход</a><a class="nav-button" href="{{ url_for('register') }}">Регистрация</a>{% endif %}
+  </div></div>
+</header>
+<nav class="main-nav"><div class="nav-inner"><a href="{{ url_for('index') }}">Форум</a><a href="{{ url_for('staff') }}">Администрация</a><a href="{{ url_for('hierarchy') }}">Иерархия</a>{% if is_admin %}<a href="{{ url_for('admin_security') }}">Безопасность</a>{% endif %}</div></nav>
+<main class="page-wrap">
+  {% if request.path == '/' %}<section class="hero"><div class="hero-copy"><span class="hero-kicker">ОФИЦИАЛЬНОЕ СООБЩЕСТВО</span><h2>BEAR <b>RUSSIA</b></h2><p>Форум игрового проекта. Новости, обращения и общение.</p><div class="hero-line"></div></div><div class="hero-emblem"><img src="/static/logo.jpg" alt="Эмблема BEAR RUSSIA"></div></section>{% endif %}<div class="page-head"><h1>{% block heading %}BEAR RUSSIA{% endblock %}</h1><p>{% block subheading %}{% endblock %}</p></div>
+  {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-stack">{% for kind,message in messages %}<div class="flash {{ kind }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer"><div><strong>BEAR RUSSIA</strong><span>Игровое сообщество</span></div><div class="footer-links"><a href="{{ url_for('index') }}">Главная</a><a href="{{ url_for('hierarchy') }}">Иерархия должностей</a><a href="{{ url_for('staff') }}">Список администрации</a></div><small>BEAR RUSSIA · Community</small></footer>
+</body></html>

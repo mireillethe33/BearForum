@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Регистрация' if mode=='register' else 'Вход' }} — BEAR RUSSIA{% endblock %}
+{% block heading %}{{ 'Создать аккаунт' if mode=='register' else 'Вход на форум' }}{% endblock %}
+{% block subheading %}Участие в сообществе BEAR RUSSIA{% endblock %}
+{% block content %}
+<div class="auth-wrap"><div class="form-panel auth-panel"><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label>Игровой ник<input name="username" required minlength="3" maxlength="24" autocomplete="username" placeholder="Ваш ник"></label><label>Пароль<input name="password" type="password" required minlength="8" autocomplete="{% if mode=='register' %}new-password{% else %}current-password{% endif %}" placeholder="Минимум 8 символов"></label><button class="primary-button full" type="submit">{{ 'Зарегистрироваться' if mode=='register' else 'Войти' }}</button></form><div class="auth-switch">{% if mode=='register' %}Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти</a>{% else %}Нет аккаунта? <a href="{{ url_for('register') }}">Регистрация</a>{% endif %}</div></div></div>
+{% endblock %}

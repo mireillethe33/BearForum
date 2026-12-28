@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block heading %}Ошибка {{ code }}{% endblock %}{% block content %}<div class="empty-state"><b>{{ 'Нет доступа' if code==403 else 'Страница не найдена' }}</b><a href="{{ url_for('index') }}">На главную</a></div>{% endblock %}
