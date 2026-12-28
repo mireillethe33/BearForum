@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: bear-russia-forum
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /var/data/forum.db
+    disk:
+      name: forum-data
+      mountPath: /var/data
+      sizeGB: 1

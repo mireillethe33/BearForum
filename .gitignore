@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+instance/*.db
+instance/backups/
+*.before-stage2.bak
+*.sqlite3-wal
+*.sqlite3-shm
